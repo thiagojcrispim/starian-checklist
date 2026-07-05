@@ -1,0 +1,35 @@
+<main class="tasks-page">
+  <section class="tasks-shell" aria-labelledby="tasks-title">
+    <header class="tasks-header">
+      <div>
+        <p class="tasks-eyebrow">Checklist</p>
+        <h1 id="tasks-title">Minhas tarefas</h1>
+      </div>
+      <span class="tasks-count">{{ tasks.length }}</span>
+    </header>
+
+    <app-task-form
+      [isSubmitting]="isCreating"
+      (submitted)="createTask($event)"
+    />
+
+    <p *ngIf="errorMessage" class="feedback feedback-error" role="alert">
+      {{ errorMessage }}
+    </p>
+
+    <p *ngIf="isLoading" class="feedback">Carregando tarefas...</p>
+
+    <app-task-list
+      *ngIf="!isLoading && tasks.length > 0"
+      [tasks]="tasks"
+      [isRemoving]="isRemoving.bind(this)"
+      [isToggling]="isToggling.bind(this)"
+      (remove)="deleteTask($event)"
+      (toggle)="toggleTask($event)"
+    />
+
+    <p *ngIf="!isLoading && tasks.length === 0 && !errorMessage" class="empty-state">
+      Nenhuma tarefa encontrada.
+    </p>
+  </section>
+</main>

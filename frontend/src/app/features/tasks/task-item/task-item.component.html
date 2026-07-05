@@ -1,0 +1,20 @@
+<article class="task-item" [class.completed]="task.completed">
+  <label class="task-check">
+    <input
+      type="checkbox"
+      [checked]="task.completed"
+      [disabled]="isToggling"
+      (change)="onToggle($any($event.target).checked)"
+    />
+    <span class="task-title">{{ task.title }}</span>
+  </label>
+
+  <button
+    type="button"
+    class="remove-button"
+    [disabled]="isRemoving"
+    (click)="remove.emit(task.id)"
+  >
+    {{ isRemoving ? 'Removendo...' : 'Remover' }}
+  </button>
+</article>

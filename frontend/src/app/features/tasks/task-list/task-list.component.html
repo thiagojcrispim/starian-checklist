@@ -1,0 +1,11 @@
+<ul class="task-list" aria-label="Tarefas">
+  <li *ngFor="let task of tasks; trackBy: trackByTaskId">
+    <app-task-item
+      [task]="task"
+      [isRemoving]="isRemoving(task.id)"
+      [isToggling]="isToggling(task.id)"
+      (remove)="remove.emit(task)"
+      (toggle)="toggle.emit($event)"
+    />
+  </li>
+</ul>

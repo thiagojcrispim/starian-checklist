@@ -1,0 +1,79 @@
+.tasks-page {
+  min-height: 100vh;
+  background: #f4f6f8;
+  color: #1f2933;
+  padding: 48px 20px;
+}
+
+.tasks-shell {
+  width: min(760px, 100%);
+  margin: 0 auto;
+}
+
+.tasks-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.tasks-eyebrow {
+  color: #4f6f52;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin: 0 0 6px;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.tasks-count {
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #d8dee4;
+  border-radius: 8px;
+  color: #314153;
+  display: inline-flex;
+  font-size: 1rem;
+  font-weight: 700;
+  height: 44px;
+  justify-content: center;
+  min-width: 52px;
+  padding: 0 14px;
+}
+
+.feedback,
+.empty-state {
+  background: #ffffff;
+  border: 1px solid #d8dee4;
+  border-radius: 8px;
+  color: #52616f;
+  margin: 16px 0 0;
+  padding: 16px;
+}
+
+.feedback-error {
+  background: #fff4f2;
+  border-color: #f0b5ad;
+  color: #9b3327;
+}
+
+@media (max-width: 560px) {
+  .tasks-page {
+    padding: 32px 14px;
+  }
+
+  .tasks-header {
+    align-items: flex-start;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+  }
+}

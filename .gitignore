@@ -1,0 +1,13 @@
+*:Zone.Identifier
+.DS_Store
+Thumbs.db
+
+backend/vendor/
+backend/.env
+backend/database/*.sqlite*
+backend/.phpunit.cache/
+backend/public/build/
+
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/cache/

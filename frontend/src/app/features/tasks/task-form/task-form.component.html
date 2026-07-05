@@ -1,0 +1,22 @@
+<form class="task-form" [formGroup]="form" (ngSubmit)="submit()">
+  <label for="task-title">Nova tarefa</label>
+
+  <div class="task-form-row">
+    <input
+      id="task-title"
+      type="text"
+      formControlName="title"
+      placeholder="Digite uma nova tarefa"
+      [attr.maxlength]="maxTitleLength"
+      [class.invalid]="title.invalid && title.touched"
+    />
+
+    <button type="submit" [disabled]="form.invalid || isSubmitting">
+      {{ isSubmitting ? 'Adicionando...' : 'Adicionar' }}
+    </button>
+  </div>
+
+  <p *ngIf="title.invalid && title.touched" class="field-error">
+    Informe um título válido.
+  </p>
+</form>

@@ -1,0 +1,67 @@
+.task-item {
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #d8dee4;
+  border-radius: 8px;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  min-height: 58px;
+  padding: 12px 14px;
+}
+
+.task-check {
+  align-items: center;
+  cursor: pointer;
+  display: flex;
+  gap: 10px;
+  min-width: 0;
+}
+
+.task-check input {
+  cursor: pointer;
+  flex: 0 0 auto;
+  height: 18px;
+  width: 18px;
+}
+
+.task-title {
+  color: #1f2933;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.task-item.completed .task-title {
+  color: #6c7783;
+  text-decoration: line-through;
+}
+
+.remove-button {
+  background: #ffffff;
+  border: 1px solid #d44d3f;
+  border-radius: 8px;
+  color: #a63a2f;
+  cursor: pointer;
+  flex: 0 0 auto;
+  font: inherit;
+  font-weight: 700;
+  min-height: 38px;
+  padding: 0 12px;
+}
+
+.remove-button:disabled {
+  border-color: #d0d6dc;
+  color: #7f8a94;
+  cursor: not-allowed;
+}
+
+@media (max-width: 560px) {
+  .task-item {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .remove-button {
+    width: 100%;
+  }
+}
